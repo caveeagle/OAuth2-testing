@@ -60,6 +60,8 @@ async def auth_callback(request: Request):
     return RedirectResponse(url="/profile")
 
 
+MASTER_MAIL = os.getenv("MASTER_MAIL")
+
 @app.get("/profile")
 def profile(request: Request):
     user = request.session.get("user")
@@ -69,11 +71,12 @@ def profile(request: Request):
     if(DEBUG):
         print(user)
                 
-    return {
-        "email": user.get("email"),
-        "name": user.get("name"),
-        "picture": user.get("picture"),
-    }
+    is_master = (user.get("email") == MASTER_MAIL)
+
+    return templates.TemplateResponse(
+        "profile.html",
+        {"request": request, "user": user, "is_master": is_master}
+    )
 
 
 @app.get("/logout")

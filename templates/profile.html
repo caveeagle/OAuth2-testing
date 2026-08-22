@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="profile-card">
+
+        {% if is_master %}
+        <div class="master-banner">Greeting, Master!</div>
+        {% endif %}
+
+        <img class="avatar" src="{{ user.picture }}" alt="Avatar">
+        <p class="name">{{ user.given_name }}</p>
+        <p class="email">{{ user.email }}</p>
+
+        <a class="logout-link" href="/logout">Logout</a>
+    </div>
+</body>
+</html>
