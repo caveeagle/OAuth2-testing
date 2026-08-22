@@ -2,13 +2,14 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>{{ title }}</title>
+    <title>Google OAuth 2 Test Page</title>
     <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
 </head>
 <body>
-    <h1>Hi, {{ name }}!</h1>
-    <button id="myButton">Press me</button>
-
-   
+    <h1>Google OAuth 2 Test</h1>
+    <p>To continue, sign in with your Google account.</p>
+    <a href="/login">
+        <button id="myButton">Log in with Google</button>
+    </a>
 </body>
 </html>
